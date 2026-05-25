@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flutter Interactive Learning</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#f8fafc;
+      color:#0f172a;
+      overflow-x:hidden;
+    }
+
+    nav{
+      width:100%;
+      background:white;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    nav h2{
+      color:#0284c7;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#334155;
+      margin-left:20px;
+      font-weight:600;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:120px 10%;
+      background:linear-gradient(135deg,#e0f2fe,#f8fafc);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:50px;
+      align-items:center;
+      max-width:1200px;
+      width:100%;
+    }
+
+    .hero h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#0284c7;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.8;
+      color:#475569;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 30px;
+      background:#0284c7;
+      color:white;
+      text-decoration:none;
+      border-radius:14px;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    .flutter-logo{
+      width:300px;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0);}
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#64748b;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+      transition:0.3s;
+      border:2px solid transparent;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:#38bdf8;
+    }
+
+    .card h3{
+      color:#0284c7;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.7;
+      color:#475569;
+    }
+
+    .interactive-container{
+      display:grid;
+      grid-template-columns:1fr 400px;
+      gap:40px;
+      align-items:start;
+    }
+
+    .code-box{
+      background:#1e1e1e;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid #dbeafe;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .code-header{
+      background:#2d2d2d;
+      padding:10px 15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+
+    .red{
+      background:#ff5f56;
+    }
+
+    .yellow{
+      background:#ffbd2e;
+    }
+
+    .green{
+      background:#27c93f;
+    }
+
+    pre{
+      margin:0;
+      padding:15px 0;
+      overflow:auto;
+      font-family:Consolas;
+    }
+
+    .code-line{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:2px 18px;
+      cursor:pointer;
+      transition:0.2s;
+      font-size:20px;
+      line-height:1.6;
+    }
+
+    .code-line:hover{
+      background:#2a2d2e;
+    }
+
+    .line-number{
+      color:#6b7280;
+      width:18px;
+      user-select:none;
+      text-align:right;
+    }
+
+    .code-text{
+      color:#dbeafe;
+    }
+
+    .widget{
+      color:#4fc1ff;
+    }
+
+    .string{
+      color:#ce9178;
+    }
+
+    #info-box{
+      margin-top:20px;
+      background:white;
+      padding:25px;
+      border-radius:16px;
+      border-left:5px solid #0284c7;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+      line-height:1.8;
+    }
+
+    .phone{
+      width:320px;
+      height:620px;
+      background:#111827;
+      border-radius:40px;
+      padding:15px;
+      margin:auto;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .screen{
+      width:100%;
+      height:100%;
+      background:white;
+      border-radius:30px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .appbar{
+      height:70px;
+      background:#0284c7;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .body{
+      height:calc(100% - 70px);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      transition:0.3s;
+    }
+
+    .highlight{
+      box-shadow:0 0 0 5px #38bdf8 inset;
+      animation:pulse 1s infinite;
+    }
+
+    @keyframes pulse{
+      0%{opacity:1;}
+      50%{opacity:0.7;}
+      100%{opacity:1;}
+    }
+
+    .quiz{
+      max-width:700px;
+      margin:auto;
+      background:white;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .quiz button{
+      width:100%;
+      padding:15px;
+      margin-top:15px;
+      border:none;
+      border-radius:12px;
+      background:#e2e8f0;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .quiz button:hover{
+      background:#0284c7;
+      color:white;
+    }
+
+    #quiz-result{
+      margin-top:20px;
+      font-size:20px;
+      font-weight:bold;
+      color:#0284c7;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:white;
+      color:#64748b;
+      margin-top:50px;
+    }
+
+    @media(max-width:900px){
+
+      .interactive-container{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<nav>
+
+  <h2>Flutter Interactive</h2>
+
+  <div>
+    <a href="#flutter">Flutter</a>
+    <a href="#widget">Widget</a>
+    <a href="#interactive">Interactive</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+
+</nav>
+
+<header>
+
+  <div class="hero">
+
+    <div>
+
+      <h1>
+        Berkenalan Dengan <span>Flutter</span>
+      </h1>
+
+      <p>
+        Flutter adalah framework modern dari Google
+        yang digunakan untuk membuat aplikasi Android
+        dan iOS menggunakan satu codebase.
+      </p>
+
+      <a href="#interactive" class="btn">
+        Mulai Eksplorasi
+      </a>
+
+    </div>
+
+    <div style="text-align:center;">
+
+      <img
+        src="flutter-logo-dark.svg"
+        class="flutter-logo"
+      >
+
+    </div>
+
+  </div>
+
+</header>
+
+<section id="flutter">
+
+  <div class="section-title">
+    <h2>Apa Itu Flutter?</h2>
+    <p>Pengenalan framework mobile modern</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>📱 Mobile Development</h3>
+      <p>
+        Flutter digunakan untuk membuat aplikasi Android dan iOS.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Hot Reload</h3>
+      <p>
+        Perubahan kode dapat langsung terlihat tanpa restart aplikasi.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🎨 UI Modern</h3>
+      <p>
+        Flutter memiliki banyak widget untuk membuat tampilan modern.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>💻 Dart Language</h3>
+      <p>
+        Flutter menggunakan bahasa pemrograman Dart.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="widget">
+
+  <div class="section-title">
+    <h2>Widget Dasar Flutter</h2>
+    <p>Komponen penting dalam Flutter</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Text</h3>
+      <p>Digunakan untuk menampilkan teks.</p>
+    </div>
+
+    <div class="card">
+      <h3>AppBar</h3>
+      <p>Digunakan sebagai bagian atas aplikasi.</p>
+    </div>
+
+    <div class="card">
+      <h3>Scaffold</h3>
+      <p>Kerangka utama halaman aplikasi Flutter.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="interactive">
+
+  <div class="section-title">
+    <h2>Eksplorasi Widget Interaktif</h2>
+    <p>
+      Klik kode Flutter untuk melihat fungsi widget dan hasil tampilannya
+    </p>
+  </div>
+
+  <div class="interactive-container">
+
+    <div>
+
+      <div class="code-box">
+
+<div class="code-box">
+
+  <div class="code-header">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+  </div>
+
+  <pre>
+
+<span class="code-line" onclick="showWidget('materialapp')"><span class="line-number">1</span><span class="code-text"><span class="widget">MaterialApp</span>(</span></span>
+
+<span class="code-line" onclick="showWidget('scaffold')"><span class="line-number">2</span><span class="code-text">home: <span class="widget">Scaffold</span>(</span></span>
+
+<span class="code-line" onclick="showWidget('appbar')"><span class="line-number">3</span><span class="code-text">appBar: <span class="widget">AppBar</span>(</span></span>
+
+<span class="code-line" onclick="showWidget('title')"><span class="line-number">4</span><span class="code-text">title: <span class="widget">Text</span>(<span class="string">'Belajar Flutter'</span>),</span></span>
+
+<span class="code-line" onclick="showWidget('body')"><span class="line-number">5</span><span class="code-text">body: <span class="widget">Center</span>(</span></span>
+
+<span class="code-line" onclick="showWidget('text')"><span class="line-number">6</span><span class="code-text">child: <span class="widget">Text</span>(<span class="string">'Hello Flutter!'</span>),</span></span>
+
+  </pre>
+
+</div>
+
+      </div>
+
+      <div id="info-box">
+        Klik bagian kode Flutter untuk melihat penjelasan widget.
+      </div>
+
+    </div>
+
+    <div class="phone">
+
+      <div class="screen">
+
+        <div class="appbar" id="preview-appbar">
+          Belajar Flutter
+        </div>
+
+        <div class="body" id="preview-body">
+          Hello Flutter!
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="quiz">
+
+  <div class="section-title">
+    <h2>Quiz Interaktif</h2>
+    <p>Yuk cek pemahaman kalian!</p>
+  </div>
+
+  <div class="quiz">
+
+    <h3>
+      Widget apakah yang digunakan sebagai bagian atas aplikasi?
+    </h3>
+
+    <button onclick="checkAnswer('A')">
+      A. Text
+    </button>
+
+    <button onclick="checkAnswer('B')">
+      B. Column
+    </button>
+
+    <button onclick="checkAnswer('C')">
+      C. Scaffold
+    </button>
+
+    <button onclick="checkAnswer('D')">
+      D. AppBar
+    </button>
+
+    <div id="quiz-result"></div>
+
+  </div>
+
+</section>
+
+<footer>
+  Flutter Interactive Learning • XI RPL • Eka Nurseva Saniyah
+</footer>
+
+<script>
+
+function resetHighlight(){
+
+  document.getElementById('preview-appbar')
+    .classList.remove('highlight');
+
+  document.getElementById('preview-body')
+    .classList.remove('highlight');
+
+}
+
+function showWidget(widget){
+
+  resetHighlight();
+
+  const infoBox = document.getElementById('info-box');
+
+  if(widget === 'materialapp'){
+
+    infoBox.innerHTML =
+    "<b>MaterialApp</b><br>Widget utama yang digunakan untuk membangun aplikasi Flutter dengan desain Material Design.";
+
+  }
+
+  else if(widget === 'scaffold'){
+
+    infoBox.innerHTML =
+    "<b>Scaffold</b><br>Kerangka dasar halaman aplikasi Flutter.";
+
+  }
+
+  else if(widget === 'appbar'){
+
+    document.getElementById('preview-appbar')
+      .classList.add('highlight');
+
+    infoBox.innerHTML =
+    "<b>AppBar</b><br>Digunakan sebagai bagian atas aplikasi.";
+
+  }
+
+  else if(widget === 'title'){
+
+    document.getElementById('preview-appbar')
+      .classList.add('highlight');
+
+    infoBox.innerHTML =
+    "<b>Text('Belajar Flutter')</b><br>Digunakan untuk menampilkan judul aplikasi.";
+
+  }
+
+  else if(widget === 'body'){
+
+    document.getElementById('preview-body')
+      .classList.add('highlight');
+
+    infoBox.innerHTML =
+    "<b>Body</b><br>Bagian utama isi aplikasi Flutter.";
+
+  }
+
+  else if(widget === 'text'){
+
+    document.getElementById('preview-body')
+      .classList.add('highlight');
+
+    infoBox.innerHTML =
+    "<b>Text('Hello Flutter!')</b><br>Widget Text digunakan untuk menampilkan tulisan.";
+
+  }
+
+}
+
+function checkAnswer(answer){
+
+  const result = document.getElementById('quiz-result');
+
+  if(answer === 'D'){
+
+    result.innerHTML =
+    "🎉 Jawaban Benar! Widget AppBar digunakan untuk bagian atas aplikasi.";
+
+  }else{
+
+    result.innerHTML =
+    "❌ Jawaban Masih Salah. Coba perhatikan kembali materi widget Flutter.";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
